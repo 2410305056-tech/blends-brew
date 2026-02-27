@@ -1,0 +1,267 @@
+.music-player-wrap {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    z-index: 900;
+}
+
+.music-fab {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--gold-gradient);
+    border: 2px solid var(--gold);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(184, 148, 81, 0.4);
+    transition: all 0.3s;
+}
+
+.music-fab:hover {
+    transform: scale(1.1);
+}
+
+.music-fab.playing {
+    animation: fabGlow 2s infinite;
+}
+
+@keyframes fabGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 20px rgba(184, 148, 81, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 4px 35px rgba(184, 148, 81, 0.7);
+    }
+}
+
+.music-pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+.music-panel {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 300px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.music-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--bg-secondary);
+    position: relative;
+}
+
+.music-vinyl-wrap {
+    flex-shrink: 0;
+}
+
+.music-vinyl {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #333 30%, #111 60%, #333 61%, #111 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-vinyl.spinning {
+    animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.vinyl-center {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #1a1a1a;
+    font-size: 6px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-info {
+    flex: 1;
+}
+
+.music-brand {
+    font-size: 0.6rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.music-track {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: 2px;
+}
+
+.music-artist {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+}
+
+.music-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.music-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 12px;
+}
+
+.music-controls button {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.music-controls button:hover {
+    color: var(--gold);
+}
+
+.music-play-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50% !important;
+    background: var(--gold-gradient) !important;
+    color: #fff !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-playlist {
+    padding: 0 8px 8px;
+}
+
+.music-song {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.music-song:hover {
+    background: var(--bg-hover);
+}
+
+.music-song.active {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.song-num {
+    width: 16px;
+    text-align: center;
+}
+
+.song-eq {
+    display: flex;
+    gap: 2px;
+    align-items: flex-end;
+    height: 14px;
+    margin-left: auto;
+}
+
+.song-eq span {
+    width: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+    animation: eqBounce 0.6s infinite alternate;
+}
+
+.song-eq span:nth-child(1) {
+    height: 60%;
+    animation-delay: 0s;
+}
+
+.song-eq span:nth-child(2) {
+    height: 100%;
+    animation-delay: 0.2s;
+}
+
+.song-eq span:nth-child(3) {
+    height: 40%;
+    animation-delay: 0.4s;
+}
+
+@keyframes eqBounce {
+    from {
+        height: 30%;
+    }
+
+    to {
+        height: 100%;
+    }
+}
